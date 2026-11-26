@@ -1,0 +1,483 @@
+/* =========================================================
+   Город Шифров — демо-панель преподавателя
+   ========================================================= */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.admin-body { background: var(--paper); }
+
+.admin-header .header-inner { justify-content: flex-start; gap: 14px; }
+.admin-header .header-actions { margin-left: auto; }
+.admin-tag { background: var(--amber-soft); border-color: #e3cf9f; color: #6b4a12; }
+.admin-site-link { text-decoration: none; }
+
+/* ---------- Вход ---------- */
+.login-screen {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - var(--header-h));
+  padding: 48px 24px 72px;
+}
+.login-card {
+  width: min(460px, 100%);
+  padding: 38px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.login-card h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+.login-lead {
+  margin: 0 0 26px;
+  font-size: .92rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.login-card .field { margin-bottom: 16px; }
+.login-card .field input { background: var(--paper); }
+.login-submit { width: 100%; margin-top: 6px; }
+.login-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.login-hint span:first-child {
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.login-hint code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--paper-2);
+  color: var(--ink);
+  font-size: .76rem;
+}
+.login-note {
+  margin: 14px 0 0;
+  font-size: .72rem;
+  line-height: 1.55;
+  color: var(--muted-2);
+}
+
+/* ---------- Каркас панели ---------- */
+.admin-main { padding: 44px 0 88px; }
+.admin-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.admin-top h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.4vw, 3.2rem);
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.admin-top .kicker { margin-bottom: 14px; }
+.admin-top-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 4px var(--green-soft);
+}
+.demo-banner {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid #e3cf9f;
+  border-radius: 12px;
+  background: var(--amber-soft);
+  font-size: .84rem;
+  line-height: 1.6;
+  color: #6b4a12;
+}
+.demo-banner strong { font-weight: 650; }
+
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.stat-card {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.stat-card strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 2.3rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.stat-card span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: .56rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.stat-card--accent { background: var(--green-dark); border-color: var(--green-dark); color: var(--paper); }
+.stat-card--accent span { color: rgba(243, 240, 231, .55); }
+
+.admin-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.admin-tabs::-webkit-scrollbar { display: none; }
+.admin-tab {
+  padding: 13px 18px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-size: .9rem;
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+.admin-tab:hover { color: var(--ink); }
+.admin-tab.is-active {
+  color: var(--ink);
+  border-bottom-color: var(--green);
+  font-weight: 650;
+}
+
+/* ---------- Панели ---------- */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.panel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.panel-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.panel-sub { margin: 5px 0 0; font-size: .8rem; color: var(--muted); }
+.panel-count {
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.panel-note {
+  margin: 0;
+  padding: 14px 24px;
+  border-top: 1px solid var(--line);
+  font-size: .74rem;
+  color: var(--muted-2);
+}
+.panel-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.search-field { display: block; }
+.panel-tools input,
+.panel-tools select {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: .8rem;
+}
+.panel-tools input { width: 180px; }
+.panel-tools input:focus,
+.panel-tools select:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+
+/* ---------- Игры ---------- */
+.game-row {
+  display: grid;
+  grid-template-columns: 38px 1fr 120px 96px 92px 42px;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.game-row:last-child { border-bottom: 0; }
+.game-row:hover { background: var(--surface-2); }
+.game-row-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--green);
+}
+.game-row-icon .icon { width: 16px; height: 16px; }
+.game-row-main { min-width: 0; }
+.game-row-main strong { display: block; font-size: .95rem; letter-spacing: -.01em; }
+.game-row-main span {
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: .78rem;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.game-row-meta {
+  font-family: var(--mono);
+  font-size: .6rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.difficulty-dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+.difficulty-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+.difficulty-dots i.is-on { background: var(--green); }
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: .54rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.status--published { border-color: #bcd8c5; background: var(--green-soft); color: var(--green-dark); }
+.status--draft { border-color: #e3cf9f; background: var(--amber-soft); color: #6b4a12; }
+.status--failed { border-color: #e3c0b6; background: var(--red-soft); color: var(--red); }
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .2s, border-color .2s, background .2s;
+}
+.icon-btn:hover { color: var(--ink); border-color: var(--ink); background: var(--paper); }
+.icon-btn .icon { width: 15px; height: 15px; }
+
+/* ---------- Таблицы ---------- */
+.table-wrap { width: 100%; overflow-x: auto; }
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .86rem;
+}
+.admin-table th {
+  padding: 11px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+  font-family: var(--mono);
+  font-size: .56rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  white-space: nowrap;
+}
+.admin-table td {
+  padding: 13px 24px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.admin-table tbody tr:last-child td { border-bottom: 0; }
+.admin-table tbody tr:hover { background: var(--surface-2); }
+.admin-table .cell-name { font-weight: 600; }
+.admin-table .cell-muted { color: var(--muted); }
+.admin-table .cell-score { font-family: var(--mono); font-size: .78rem; }
+.mini-progress {
+  display: inline-block;
+  width: 92px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+  vertical-align: middle;
+}
+.mini-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+.table-empty {
+  padding: 36px 24px !important;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Тексты ---------- */
+.text-form {
+  display: grid;
+  gap: 18px;
+  max-width: 780px;
+  padding: 24px;
+}
+.text-field > span {
+  display: block;
+  margin-bottom: 7px;
+  font-family: var(--mono);
+  font-size: .58rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.text-field input,
+.text-field textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+.text-field input:focus,
+.text-field textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+.text-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
+}
+
+/* ---------- Модалка игры ---------- */
+.modal-body .field { margin-bottom: 14px; }
+.modal-body textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+.modal-body textarea:focus {
+  outline: none;
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--green-soft);
+}
+.modal-body select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: .9rem;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 900px) {
+  .stat-cards { grid-template-columns: repeat(2, 1fr); }
+  .admin-top { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .game-row { grid-template-columns: 34px 1fr 90px 40px; gap: 12px; }
+  .game-row-rounds,
+  .game-row-status { display: none; }
+}
+
+@media (max-width: 640px) {
+  .admin-header .brand-name { font-size: 1.05rem; }
+  .admin-tag { display: none; }
+  .admin-main { padding: 28px 0 56px; }
+  .login-screen { padding: 32px 16px 56px; }
+  .login-card { padding: 26px 22px; }
+  .stat-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-card { padding: 16px; }
+  .stat-card strong { font-size: 1.8rem; }
+  .panel-head { padding: 18px; }
+  .panel-tools { width: 100%; }
+  .panel-tools .search-field { flex: 1 1 100%; }
+  .panel-tools input { width: 100%; }
+  .game-row { grid-template-columns: 32px 1fr 40px; padding: 13px 16px; }
+  .game-row-meta, .game-row .status { display: none; }
+  .admin-table th, .admin-table td { padding: 10px 14px; }
+  .text-form { padding: 18px; }
+  .field-row { grid-template-columns: 1fr; }
+  .panel-note { padding: 12px 18px; }
+}

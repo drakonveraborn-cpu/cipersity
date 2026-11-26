@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — Город Шифров</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f3f0e7">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15.2" r="1.1"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="m11 11 8.5 8.5M15.5 15.5 18 13M18 18l2.5-2.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.6 7.6a6.2 6.2 0 0 0 0 8.8M16.4 7.6a6.2 6.2 0 0 1 0 8.8M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></symbol>
+    <symbol id="i-binary" viewBox="0 0 24 24"><rect x="3.5" y="4" width="6.5" height="16" rx="2"/><rect x="14" y="4" width="6.5" height="16" rx="2"/><path d="M6.75 8v8M17.25 8v8"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3.5L17 18h4M3 18h3.5l3.2-3.8M14.5 8.2 17 6h4"/><path d="m18 3 3 3-3 3M18 15l3 3-3 3"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 4.2 2.3c-.9.6-1.6 1.1-1.6 2.2"/><circle cx="12" cy="17" r=".9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6c0 4.5-3.2 7.8-8 9.2C7.2 19.8 4 16.5 4 12V6l8-3.2Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .8 3.5 2.5 3.5 5.2"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3M12 13v4M8 21h8M10 17h4l1 4H9l1-4Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m14 6 4 4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h11l-2 3.5L16 12H5"/><path d="M19 21v-6M16 18h6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
+  </svg>
+
+  <header class="site-header admin-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Город Шифров — на сайт">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="6" y="13" width="20" height="15" rx="4" fill="currentColor"/><path d="M11 13V9a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="20" r="2.2" fill="#f3f0e7"/></svg>
+        </span>
+        <span class="brand-name">Город Шифров</span>
+      </a>
+      <span class="mini-tag admin-tag">Демо-режим</span>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm admin-site-link" href="index.html">На сайт</a>
+        <button class="btn btn-outline btn-sm" type="button" id="logoutBtn" hidden>Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ВХОД -->
+    <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <p class="kicker"><span class="kicker-num">01</span> Для преподавателя</p>
+        <h1 id="loginTitle">Панель управления</h1>
+        <p class="login-lead">Игры, результаты и тексты сайта в одном месте. Это демо-версия: данные хранятся в браузере, сервер появится позже.</p>
+
+        <form id="loginForm" novalidate>
+          <label class="field">
+            <span>Логин</span>
+            <input id="loginUser" name="login" type="text" autocomplete="username" placeholder="admin" required>
+          </label>
+          <label class="field">
+            <span>Пароль</span>
+            <input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          </label>
+          <p class="field-error" id="loginError" role="alert" hidden>Неверный логин или пароль.</p>
+          <button class="btn btn-primary btn-lg login-submit" type="submit">Войти в панель</button>
+        </form>
+
+        <div class="login-hint">
+          <span>Демо-доступ</span>
+          <code>admin</code>
+          <span aria-hidden="true">/</span>
+          <code>cipher2026</code>
+        </div>
+        <p class="login-note">Настоящая проверка прав появится вместе с сервером. Сейчас это витрина интерфейса.</p>
+      </div>
+    </section>
+
+    <!-- ПАНЕЛЬ -->
+    <section class="admin-main" id="adminApp" aria-labelledby="adminTitle" hidden>
+      <div class="container">
+        <header class="admin-top">
+          <div>
+            <p class="kicker"><span class="kicker-num">02</span> Панель управления</p>
+            <h1 id="adminTitle">Город Шифров</h1>
+          </div>
+          <div class="admin-top-meta">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span>Демо-данные · localStorage</span>
+          </div>
+        </header>
+
+        <p class="demo-banner">
+          <strong>Это демо.</strong> Изменения сохраняются только в этом браузере и не попадают на публичную страницу. После подключения сервера панель начнёт управлять сайтом по-настоящему.
+        </p>
+
+        <div class="stat-cards" id="statCards"></div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Разделы панели">
+          <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-games" id="tab-games" data-tab="games">Игры</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-results" id="tab-results" data-tab="results">Результаты</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-students" id="tab-students" data-tab="students">Ученики</button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-texts" id="tab-texts" data-tab="texts">Тексты</button>
+        </div>
+
+        <div class="admin-panels">
+          <!-- ИГРЫ -->
+          <section class="panel" id="panel-games" role="tabpanel" aria-labelledby="tab-games">
+            <div class="panel-head">
+              <div>
+                <h2>Тренажёры</h2>
+                <p class="panel-sub">Десять игр: восемь тренажёров и финальный экзамен.</p>
+              </div>
+              <span class="panel-count" id="gamesCount"></span>
+            </div>
+            <div class="game-rows" id="gameRows"></div>
+          </section>
+
+          <!-- РЕЗУЛЬТАТЫ -->
+          <section class="panel" id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Результаты</h2>
+                <p class="panel-sub">Последние попытки учеников. Демо-набор для проверки таблицы.</p>
+              </div>
+              <div class="panel-tools">
+                <label class="search-field">
+                  <span class="sr-only">Поиск по имени</span>
+                  <input type="search" id="resultSearch" placeholder="Поиск по имени">
+                </label>
+                <label class="sr-only" for="resultGame">Фильтр по тренажёру</label>
+                <select id="resultGame"></select>
+                <button class="btn btn-outline btn-sm" type="button" id="exportCsv">
+                  <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                  CSV
+                </button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table" id="resultsTable">
+                <thead>
+                  <tr><th>Ученик</th><th>Класс</th><th>Тренажёр</th><th>Результат</th><th>Дата</th><th>Статус</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="panel-note" id="resultsNote"></p>
+          </section>
+
+          <!-- УЧЕНИКИ -->
+          <section class="panel" id="panel-students" role="tabpanel" aria-labelledby="tab-students" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Ученики</h2>
+                <p class="panel-sub">Прогресс по всем шести тренажёрам.</p>
+              </div>
+              <span class="panel-count" id="studentsCount"></span>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table" id="studentsTable">
+                <thead>
+                  <tr><th>Имя</th><th>Класс</th><th>Прогресс</th><th>Очки</th><th>Точность</th><th>Был(а)</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="panel-note">Демо-данные. На сервере здесь появится список класса и вход по коду.</p>
+          </section>
+
+          <!-- ТЕКСТЫ -->
+          <section class="panel" id="panel-texts" role="tabpanel" aria-labelledby="tab-texts" hidden>
+            <div class="panel-head">
+              <div>
+                <h2>Тексты сайта</h2>
+                <p class="panel-sub">Заголовки и вступления разделов. Сохраняются локально.</p>
+              </div>
+            </div>
+            <form class="text-form" id="textForm">
+              <label class="text-field">
+                <span>Заголовок первого экрана</span>
+                <input type="text" name="heroTitle" maxlength="80">
+              </label>
+              <label class="text-field">
+                <span>Подзаголовок первого экрана</span>
+                <textarea name="heroLead" rows="3" maxlength="240"></textarea>
+              </label>
+              <label class="text-field">
+                <span>Вступление к теории</span>
+                <textarea name="theoryLead" rows="3" maxlength="240"></textarea>
+              </label>
+              <label class="text-field">
+                <span>Вступление к истории</span>
+                <textarea name="historyLead" rows="3" maxlength="240"></textarea>
+              </label>
+              <label class="text-field">
+                <span>Вступление к тренажёру</span>
+                <textarea name="gamesLead" rows="3" maxlength="240"></textarea>
+              </label>
+              <label class="text-field">
+                <span>Вступление к прогрессу</span>
+                <textarea name="progressLead" rows="3" maxlength="240"></textarea>
+              </label>
+              <label class="text-field">
+                <span>Вступление к разделу «В жизни»</span>
+                <textarea name="lifeLead" rows="3" maxlength="240"></textarea>
+              </label>
+              <div class="text-actions">
+                <button class="btn btn-primary" type="submit">Сохранить тексты</button>
+                <button class="btn btn-ghost" type="button" id="resetTexts">Сбросить к исходным</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Редактирование игры -->
+  <dialog class="modal modal--sm" id="editDialog" aria-labelledby="editTitle">
+    <form class="modal-body" id="editForm" method="dialog" novalidate>
+      <button class="modal-close" type="button" data-close-dialog="editDialog" aria-label="Закрыть">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <p class="kicker">Настройка игры</p>
+      <h2 id="editTitle">Тренажёр</h2>
+      <label class="field">
+        <span>Название</span>
+        <input id="editName" type="text" maxlength="60" required>
+      </label>
+      <label class="field">
+        <span>Описание</span>
+        <textarea id="editDesc" rows="3" maxlength="200"></textarea>
+      </label>
+      <div class="field-row">
+        <label class="field">
+          <span>Сложность</span>
+          <select id="editDifficulty">
+            <option value="1">1 — лёгкая</option>
+            <option value="2">2 — средняя</option>
+            <option value="3">3 — сложная</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Статус</span>
+          <select id="editStatus">
+            <option value="published">Опубликована</option>
+            <option value="draft">Черновик</option>
+          </select>
+        </label>
+      </div>
+      <p class="field-error" id="editError" role="alert" hidden>Название не может быть пустым.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+        <button class="btn btn-ghost" type="button" data-close-dialog="editDialog">Отмена</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

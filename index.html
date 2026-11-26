@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Город Шифров — тренажёр по криптографии</title>
+  <meta name="description" content="Интерактивный тренажёр по шифрованию: десять мини-игр — платформер, тёмный лабиринт и аркада, 46 заданий и разбор ошибок.">
+  <meta name="theme-color" content="#f3f0e7">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/><circle cx="12" cy="15.2" r="1.1"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4"/><path d="m11 11 8.5 8.5M15.5 15.5 18 13M18 18l2.5-2.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M7.6 7.6a6.2 6.2 0 0 0 0 8.8M16.4 7.6a6.2 6.2 0 0 1 0 8.8M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></symbol>
+    <symbol id="i-binary" viewBox="0 0 24 24"><rect x="3.5" y="4" width="6.5" height="16" rx="2"/><rect x="14" y="4" width="6.5" height="16" rx="2"/><path d="M6.75 8v8M17.25 8v8"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3.5L17 18h4M3 18h3.5l3.2-3.8M14.5 8.2 17 6h4"/><path d="m18 3 3 3-3 3M18 15l3 3-3 3"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 1 1 4.2 2.3c-.9.6-1.6 1.1-1.6 2.2"/><circle cx="12" cy="17" r=".9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v6c0 4.5-3.2 7.8-8 9.2C7.2 19.8 4 16.5 4 12V6l8-3.2Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H4l2-4A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6 15h4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M8.2 14.5a6 6 0 1 1 7.6 0c-.8.7-1.2 1.5-1.2 2.5H9.4c0-1-.4-1.8-1.2-2.5Z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2.3 6.3M4 4v6h6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3M12 13v4M8 21h8M10 17h4l1 4H9l1-4Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18 14.8c2 .8 3.5 2.5 3.5 5.2"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3C19.5 15.4 12 20 12 20Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h11l-2 3.5L16 12H5"/><path d="M19 21v-6M16 18h6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 6.5C9.5 4.8 6.5 4.3 3 4.8v13c3.5-.5 6.5 0 9 1.7 2.5-1.7 5.5-2.2 9-1.7v-13c-3.5-.5-6.5 0-9 1.7Z"/><path d="M12 6.5v13"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Город Шифров — на главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="6" y="13" width="20" height="15" rx="4" fill="currentColor"/><path d="M11 13V9a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="20" r="2.2" fill="#1d6b4c"/></svg>
+        </span>
+        <span class="brand-name">Город Шифров</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#theory">Теория</a>
+        <a href="#history">История</a>
+        <a href="#games">Тренажёр</a>
+        <a href="#progress">Прогресс</a>
+        <a href="#library">Библиотека</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="score-pill" href="#progress" id="headerScoreLink" aria-label="Твой прогресс">
+          <span class="score-pill-ring" id="headerRing" style="--p:0" aria-hidden="true"></span>
+          <span id="headerScore">0 / 510</span>
+        </a>
+        <button class="name-chip" id="nameButton" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+          <span id="headerName">Гость</span>
+        </button>
+        <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Открыть меню">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobileNav" aria-label="Мобильная навигация" hidden>
+      <a href="#theory">Теория</a>
+      <a href="#history">История</a>
+      <a href="#games">Тренажёр</a>
+      <a href="#progress">Прогресс</a>
+      <a href="#life">В жизни</a>
+      <a href="#library">Библиотека</a>
+      <a href="admin.html">Админ-панель</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span> Тренажёр по криптографии</p>
+          <h1 class="hero-title" id="heroTitle">Читай то,<br><em>что скрыто.</em></h1>
+          <p class="hero-lead">Десять тренажёров, 46 заданий и разбор каждой ошибки. От шифра Цезаря до HTTPS — без регистрации и скучных лекций.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#games">
+              Начать тренировку
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </a>
+            <a class="btn btn-outline btn-lg" href="#theory">Сначала теория</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>10</dt><dd>тренажёров</dd></div>
+            <div><dt>51</dt><dd>задания</dd></div>
+            <div><dt>510</dt><dd>очков</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-demo">
+          <div class="demo-card" id="heroCard">
+            <div class="demo-card-top">
+              <span class="live-label"><span class="live-dot" aria-hidden="true"></span> Перехват · 21:47</span>
+              <span class="mini-tag">Цезарь</span>
+            </div>
+            <p class="micro-label">Шифротекст</p>
+            <p class="demo-cipher" id="heroCipher">НСЖ РГМЖЗР</p>
+            <div class="demo-slider">
+              <div class="demo-slider-head">
+                <label for="heroShift">Сдвиг алфавита</label>
+                <output id="heroShiftValue" for="heroShift">0</output>
+              </div>
+              <input type="range" id="heroShift" min="0" max="32" value="0" step="1" aria-label="Сдвиг алфавита от 0 до 32">
+              <div class="range-scale" aria-hidden="true"><span>0</span><span>16</span><span>32</span></div>
+            </div>
+            <div class="demo-result" id="heroResult">
+              <p class="micro-label">Расшифровка</p>
+              <p class="demo-plain" id="heroPlain">НСЖ РГМЖЗР</p>
+            </div>
+            <p class="demo-note" id="heroNote">Двигай ползунок, пока не появится фраза.</p>
+          </div>
+          <p class="hero-caption">Это шифр Цезаря — первый в тренажёре. Дальше будет сложнее.</p>
+        </div>
+      </div>
+
+      <div class="container hero-strip" aria-hidden="true">
+        <span>Цезарь</span>
+        <span>Атбаш</span>
+        <span>Морзе</span>
+        <span>Двоичный код</span>
+        <span>Перестановка</span>
+        <span>Подземелье</span>
+        <span>Лабиринт</span>
+        <span>Прицел</span>
+        <span>Экзамен</span>
+      </div>
+    </section>
+
+    <!-- ТЕОРИЯ -->
+    <section class="section" id="theory" aria-labelledby="theoryTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker-num">01</span> Основы</p>
+          <h2 id="theoryTitle">Смысл можно спрятать</h2>
+          <p class="section-lead">Шифрование не удаляет информацию — оно делает её нечитаемой без ключа. Шесть понятий, без которых дальше не разобраться.</p>
+        </header>
+
+        <div class="concept-grid">
+          <article class="concept-card">
+            <span class="concept-num">01</span>
+            <span class="concept-icon" aria-hidden="true"><svg class="icon"><use href="#i-text"/></svg></span>
+            <h3>Открытый текст</h3>
+            <p>Сообщение, которое может прочитать любой. Пока оно не зашифровано, его видит каждый, кто перехватит.</p>
+            <code class="concept-example">ПРИВЕТ МИР</code>
+          </article>
+          <article class="concept-card concept-card--key">
+            <span class="concept-num">02</span>
+            <span class="concept-icon" aria-hidden="true"><svg class="icon"><use href="#i-key"/></svg></span>
+            <h3>Ключ</h3>
+            <p>Секретное правило, по которому текст превращается в шифр и обратно. Без ключа остаётся только шум.</p>
+            <code class="concept-example">+4 · сдвиг</code>
+          </article>
+          <article class="concept-card">
+            <span class="concept-num">03</span>
+            <span class="concept-icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+            <h3>Шифротекст</h3>
+            <p>То, что видит перехватчик. Похоже на случайный набор букв, но внутри спрятан смысл.</p>
+            <code class="concept-example">УФМЁИЦ РМФ</code>
+          </article>
+          <article class="concept-card">
+            <span class="concept-num">04</span>
+            <span class="concept-icon" aria-hidden="true"><svg class="icon"><use href="#i-binary"/></svg></span>
+            <h3>Кодирование</h3>
+            <p>Меняет форму данных, но не прячет смысл. Морзе и ASCII может прочитать любой без секрета.</p>
+            <code class="concept-example">01001000 01001001</code>
+          </article>
+          <article class="concept-card concept-card--key">
+            <span class="concept-num">05</span>
+            <span class="concept-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <h3>Хеш</h3>
+            <p>Необратимый отпечаток данных. Из него нельзя восстановить исходник, но можно проверить совпадение.</p>
+            <code class="concept-example">5e884898…</code>
+          </article>
+          <article class="concept-card">
+            <span class="concept-num">06</span>
+            <span class="concept-icon" aria-hidden="true"><svg class="icon"><use href="#i-spark"/></svg></span>
+            <h3>Энтропия</h3>
+            <p>Мера случайности ключа. Чем её больше, тем больше вариантов придётся перебрать взломщику.</p>
+            <code class="concept-example">128 бит</code>
+          </article>
+        </div>
+
+        <div class="pipeline" aria-label="Как работает шифрование">
+          <div class="pipeline-node">
+            <span>Открытый текст</span>
+            <strong>ПРИВЕТ МИР</strong>
+          </div>
+          <span class="pipeline-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+          <div class="pipeline-node pipeline-node--key">
+            <span>Ключ</span>
+            <strong>+4</strong>
+          </div>
+          <span class="pipeline-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
+          <div class="pipeline-node pipeline-node--cipher">
+            <span>Шифротекст</span>
+            <strong>УФМЁИЦ РМФ</strong>
+          </div>
+        </div>
+
+        <div class="cheatsheet" aria-label="Шпаргалка по шифрам">
+          <article class="cheat-card">
+            <div class="cheat-head">
+              <span class="mini-tag">Сдвиг</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="#i-swap"/></svg>
+            </div>
+            <h3>Шифр Цезаря</h3>
+            <p>У каждой буквы есть номер. Сдвиг +3 означает: сдвинься на три шага вперёд по списку.</p>
+            <div class="cheat-grid" id="cheatCaesar"></div>
+            <p class="cheat-note">Пример: К (11) + 3 → Н (14)</p>
+          </article>
+          <article class="cheat-card">
+            <div class="cheat-head">
+              <span class="mini-tag mini-tag--blue">Зеркало</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="#i-eye"/></svg>
+            </div>
+            <h3>Атбаш</h3>
+            <p>Первая буква зеркальна последней. Ключ не нужен — правило одинаковое всегда.</p>
+            <div class="cheat-grid" id="cheatAtbash"></div>
+            <p class="cheat-note">Формула: позиция i ↔ 33 − i</p>
+          </article>
+          <article class="cheat-card">
+            <div class="cheat-head">
+              <span class="mini-tag">Сигналы</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="#i-radio"/></svg>
+            </div>
+            <h3>Азбука Морзе</h3>
+            <p>Точка — короткий сигнал, тире — длинный. Буквы передаются их сочетаниями.</p>
+            <div class="cheat-grid" id="cheatMorse"></div>
+            <p class="cheat-note">Это кодирование, а не шифр: ключа нет</p>
+          </article>
+        </div>
+
+        <div class="check-card" id="checkCard">
+          <div class="check-copy">
+            <p class="kicker">Проверь себя</p>
+            <h3>Что из этого — шифротекст?</h3>
+            <p class="check-hint">Это разминка, она не влияет на очки. Выбери вариант и посмотри разбор.</p>
+          </div>
+          <div class="check-options" role="group" aria-label="Варианты ответа">
+            <button class="check-option" type="button" data-check="0"><span class="check-letter">А</span><span>ПРИВЕТ МИР</span></button>
+            <button class="check-option" type="button" data-check="1"><span class="check-letter">Б</span><span>УФМЁИЦ РМФ</span></button>
+            <button class="check-option" type="button" data-check="2"><span class="check-letter">В</span><span>01001000 01001001</span></button>
+          </div>
+          <div class="check-feedback" id="checkFeedback" role="status" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ИСТОРИЯ -->
+    <section class="section section--tint" id="history" aria-labelledby="historyTitle">
+      <div class="container history-grid">
+        <div class="history-intro">
+          <header class="section-head section-head--tight">
+            <p class="kicker"><span class="kicker-num">02</span> История</p>
+            <h2 id="historyTitle">Две тысячи лет секретов</h2>
+            <p class="section-lead">Шифры старше компьютеров. Двенадцать остановок, после которых криптография перестаёт быть абстракцией.</p>
+          </header>
+          <p class="history-note">Каждый шифр рождался из реальной задачи: сохранить приказ, передать донесение, защитить платёж. Логика одна и та же — спрятать смысл от чужого глаза.</p>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- ТРЕНАЖЁР -->
+    <section class="section" id="games" aria-labelledby="gamesTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker-num">03</span> Тренажёр</p>
+          <h2 id="gamesTitle">Девять замков</h2>
+          <p class="section-lead">Восемь тренажёров и финальный экзамен: аркады, лабиринт, платформер и классические шифры. Ошибаться можно — везде есть разбор.</p>
+        </header>
+
+        <div class="progress-panel">
+          <div class="progress-meta">
+            <span id="progressLabel">Пройдено 0 из 10</span>
+            <span id="scoreLabel">0 очков</span>
+          </div>
+          <div class="progress-track" id="progressBar" role="progressbar" aria-labelledby="progressLabel" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+            <span class="progress-fill" id="progressFill"></span>
+          </div>
+        </div>
+
+        <div class="game-grid" id="gameGrid"></div>
+      </div>
+    </section>
+
+    <!-- ПРОГРЕСС -->
+    <section class="section section--tint" id="progress" aria-labelledby="progressTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker-num">04</span> Прогресс</p>
+          <h2 id="progressTitle">Твой маршрут</h2>
+          <p class="section-lead">Результаты сохраняются в этом браузере автоматически. Имя нужно только для рейтинга — его можно указать в любой момент.</p>
+        </header>
+
+        <div class="progress-grid">
+          <div class="progress-card">
+            <div class="progress-top">
+              <div class="progress-score">
+                <strong id="scoreTotal">0</strong><span>/ 510</span>
+              </div>
+              <button class="btn btn-outline btn-sm" type="button" id="changeName">
+                <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+                <span id="nameButtonLabel">Указать имя</span>
+              </button>
+            </div>
+            <p class="progress-status" id="progressStatus">Пока ни один тренажёр не пройден. Начни с Цезаря — дальше пойдёт быстрее.</p>
+
+            <div class="segments" id="scoreSegments" aria-hidden="true"></div>
+
+            <dl class="stat-grid">
+              <div><dt id="statGames">0 / 10</dt><dd>тренажёров</dd></div>
+              <div><dt id="statTasks">0 / 51</dt><dd>задания</dd></div>
+              <div><dt id="statAccuracy">—</dt><dd>точность</dd></div>
+            </dl>
+
+            <h3 class="subhead">Достижения</h3>
+            <div class="badges" id="badges" aria-label="Достижения"></div>
+
+            <div class="progress-actions">
+              <button class="btn btn-ghost btn-sm" type="button" id="resetProgress">
+                <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg> Сбросить прогресс
+              </button>
+            </div>
+          </div>
+
+          <div class="leaderboard-card">
+            <div class="leaderboard-head">
+              <div>
+                <p class="kicker">Рейтинг</p>
+                <h3>На этом устройстве</h3>
+              </div>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="#i-trophy"/></svg>
+            </div>
+            <p class="leaderboard-note">Пока это локальный список. Общий рейтинг класса появится, когда подключим сервер.</p>
+            <ol class="leaderboard" id="leaderboard"></ol>
+            <p class="leaderboard-foot" id="leaderboardFoot">Имя можно изменить в любой момент — результаты останутся.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- В ЖИЗНИ -->
+    <section class="section" id="life" aria-labelledby="lifeTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker-num">05</span> В жизни</p>
+          <h2 id="lifeTitle">Шифрование вокруг тебя</h2>
+          <p class="section-lead">Ты пользуешься криптографией чаще, чем думаешь. Четыре места, где она работает прямо сейчас.</p>
+        </header>
+
+        <div class="life-grid">
+          <article class="life-card">
+            <span class="life-num">01</span>
+            <span class="life-icon" aria-hidden="true"><svg class="icon"><use href="#i-lock"/></svg></span>
+            <h3>HTTPS</h3>
+            <p>Замок в адресной строке означает, что трафик между тобой и сайтом зашифрован. Пароли и карты не летят открытым текстом.</p>
+            <span class="life-tag">TLS · AES</span>
+          </article>
+          <article class="life-card">
+            <span class="life-num">02</span>
+            <span class="life-icon" aria-hidden="true"><svg class="icon"><use href="#i-chat"/></svg></span>
+            <h3>Мессенджеры</h3>
+            <p>Сквозное шифрование делает сообщение читаемым только на двух устройствах — отправителя и получателя.</p>
+            <span class="life-tag">End-to-end</span>
+          </article>
+          <article class="life-card">
+            <span class="life-num">03</span>
+            <span class="life-icon" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <h3>Пароли</h3>
+            <p>Сайты хранят не сам пароль, а его хеш — отпечаток, из которого почти невозможно восстановить исходник.</p>
+            <span class="life-tag">Хеширование</span>
+          </article>
+          <article class="life-card">
+            <span class="life-num">04</span>
+            <span class="life-icon" aria-hidden="true"><svg class="icon"><use href="#i-card"/></svg></span>
+            <h3>Банковские карты</h3>
+            <p>Оплата в интернете защищена протоколами вроде TLS и одноразовыми кодами. Данные карты не хранятся в открытом виде.</p>
+            <span class="life-tag">TLS · токены</span>
+          </article>
+        </div>
+
+        <div class="keys-panel">
+          <article class="key-card">
+            <div class="key-card-head">
+              <span class="mini-tag">Симметричное</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="#i-key"/></svg>
+            </div>
+            <h3>Один ключ — и замок, и отмычка</h3>
+            <p>Отправитель и получатель используют один и тот же секрет. Быстро, но ключ нужно как-то передать.</p>
+            <div class="key-flow" aria-hidden="true">
+              <span class="key-node">Текст</span>
+              <span class="key-arrow">→</span>
+              <span class="key-node key-node--accent">Ключ</span>
+              <span class="key-arrow">→</span>
+              <span class="key-node">Шифр</span>
+            </div>
+            <p class="key-example"><strong>Пример:</strong> AES, шифр Цезаря</p>
+          </article>
+          <article class="key-card">
+            <div class="key-card-head">
+              <span class="mini-tag mini-tag--blue">Асимметричное</span>
+              <svg class="icon icon-lg" aria-hidden="true"><use href="#i-users"/></svg>
+            </div>
+            <h3>Открытый ключ шифрует, закрытый — открывает</h3>
+            <p>У каждого есть пара ключей. Открытый можно дать всем, закрытый остаётся только у владельца.</p>
+            <div class="key-flow" aria-hidden="true">
+              <span class="key-node">Текст</span>
+              <span class="key-arrow">→</span>
+              <span class="key-node key-node--blue">Открытый</span>
+              <span class="key-arrow">→</span>
+              <span class="key-node">Шифр</span>
+              <span class="key-arrow">→</span>
+              <span class="key-node key-node--accent">Закрытый</span>
+            </div>
+            <p class="key-example"><strong>Пример:</strong> RSA, HTTPS</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- БИБЛИОТЕКА -->
+    <section class="section section--tint" id="library" aria-labelledby="libraryTitle">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker"><span class="kicker-num">06</span> Библиотека</p>
+          <h2 id="libraryTitle">Читать дальше</h2>
+          <p class="section-lead">Короткие статьи о том, как устроена криптография и почему она работает — от частотного анализа до квантовых угроз.</p>
+        </header>
+        <div class="library-grid" id="libraryGrid"></div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="ctaTitle">
+      <div class="container cta-inner">
+        <div>
+          <p class="kicker kicker--light">Следующий шаг</p>
+          <h2 id="ctaTitle">51 задание. Один навык.</h2>
+          <p>Начни с шифра Цезаря — через десять минут ты будешь читать перехваченные сообщения.</p>
+        </div>
+        <a class="btn btn-light btn-lg" href="#games">
+          Открыть первый замок
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand--footer" href="#top" aria-label="Город Шифров — наверх">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><rect x="6" y="13" width="20" height="15" rx="4" fill="currentColor"/><path d="M11 13V9a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="20" r="2.2" fill="#f3f0e7"/></svg>
+          </span>
+          <span class="brand-name">Город Шифров</span>
+        </a>
+        <p>Учебный проект по информатике. Сделан, чтобы показать: криптография — это не скучно.</p>
+        <button class="easter" type="button" id="easterEgg" data-cipher="МЯХСЯ" data-answer="ТАЙНА">
+          <span class="easter-label">Пасхалка · атбаш</span>
+          <code id="easterText">МЯХСЯ</code>
+        </button>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <h3>Разделы</h3>
+        <a href="#theory">Теория</a>
+        <a href="#history">История</a>
+        <a href="#games">Тренажёр</a>
+        <a href="#progress">Прогресс</a>
+        <a href="#life">В жизни</a>
+        <a href="#library">Библиотека</a>
+      </nav>
+      <div class="footer-admin">
+        <h3>Для преподавателя</h3>
+        <p>Панель управления играми, результатами и текстами сайта.</p>
+        <a class="btn btn-outline btn-sm" href="admin.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          Вход для администратора
+        </a>
+        <p class="muted">Демо-режим · бэкенд подключается отдельно</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Город Шифров</span>
+      <span>HTML · CSS · JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Имя для рейтинга -->
+  <dialog class="modal modal--sm" id="nameDialog" aria-labelledby="nameTitle">
+    <form class="modal-body" id="nameForm" method="dialog" novalidate>
+      <button class="modal-close" type="button" data-close-dialog="nameDialog" aria-label="Закрыть">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <p class="kicker">Рейтинг</p>
+      <h2 id="nameTitle">Как тебя записать?</h2>
+      <p class="modal-text">Имя нужно только для локального рейтинга. Почту и пароль не спрашиваем — прогресс уже сохраняется.</p>
+      <label class="field">
+        <span>Имя или никнейм</span>
+        <input id="nameInput" name="name" type="text" maxlength="20" autocomplete="nickname" placeholder="Например, Шерлок">
+      </label>
+      <p class="field-error" id="nameError" role="alert" hidden>Введи хотя бы 2 символа.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+        <button class="btn btn-ghost" type="button" data-close-dialog="nameDialog" id="nameSkip">Остаться гостем</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Тренажёр -->
+  <dialog class="modal modal--game" id="gameDialog" aria-labelledby="gameDialogTitle">
+    <div class="game-dialog-head">
+      <div>
+        <p class="kicker" id="gameDialogKicker">Тренажёр 01</p>
+        <h2 id="gameDialogTitle">Шифр Цезаря</h2>
+      </div>
+      <div class="game-hud" id="gameHud"></div>
+      <button class="modal-close" type="button" id="gameClose" aria-label="Закрыть тренажёр">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="game-dialog-body" id="gameBody"></div>
+    <div class="game-dialog-foot">
+      <div class="game-progress">
+        <span id="roundLabel">Задание 1 из 5</span>
+        <div class="round-dots" id="roundDots" aria-hidden="true"></div>
+      </div>
+      <button class="btn btn-primary" type="button" id="gameCheck">Проверить</button>
+    </div>
+  </dialog>
+
+  <!-- Статья из библиотеки -->
+  <dialog class="modal modal--article" id="articleDialog" aria-labelledby="articleTitle">
+    <article class="article-body">
+      <button class="modal-close" type="button" data-close-dialog="articleDialog" aria-label="Закрыть статью">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+      <div id="articleContent"></div>
+    </article>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Для тренажёра нужен JavaScript. Включи его в настройках браузера — теория и история доступны и без него.</div>
+  </noscript>
+
+  <script src="js/data.js"></script>
+  <script src="js/platformer.js"></script>
+  <script src="js/maze.js"></script>
+  <script src="js/aim.js"></script>
+  <script src="js/mirror.js"></script>
+  <script src="js/reflex.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
